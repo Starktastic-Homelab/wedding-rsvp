@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+# Guest lists and link files are personal data; they never go into this public repo.
+*.csv
