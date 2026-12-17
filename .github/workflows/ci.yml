@@ -44,7 +44,7 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: ruff check .
       - run: ruff format --check .
-      - name: Tests (all of them: a skip means the database tests did not run)
+      - name: "Tests (all of them; a skip means the database tests did not run)"
         run: |
           python -m pytest -q -rs | tee "$RUNNER_TEMP/pytest.txt"
           ! grep -q "skipped" "$RUNNER_TEMP/pytest.txt"
