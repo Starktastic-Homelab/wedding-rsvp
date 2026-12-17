@@ -1,0 +1,7 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block body %}
+<h2>{{ title }}</h2>
+{% for line in lines %}<p>{{ line }}</p>{% endfor %}
+{% if link %}<p><input type="text" readonly value="{{ link }}" size="60"></p>{% endif %}
+{% endblock %}

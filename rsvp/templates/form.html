@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block body %}
+<nav class="langs">
+  {% for code, name in languages %}
+    {% if code == lang %}<strong>{{ name }}</strong>{% else %}<a href="/r/{{ token }}?lang={{ code }}" lang="{{ code }}">{{ name }}</a>{% endif %}
+  {% endfor %}
+</nav>
+<header>
+  {% if couple %}<h1>{{ couple }}</h1>{% else %}<h1>{{ t.title }}</h1>{% endif %}
+  {% if when %}<p class="when">{{ when }}</p>{% endif %}
+</header>
+<p class="greeting">{{ t.greeting.format(household=hh.display_name) }}</p>
+
+{% if saved %}<p class="notice ok" role="status">{{ t.saved }}</p>{% endif %}
+{% if error %}<p class="notice error" role="alert">{{ t[error] }}</p>{% endif %}
+
+{% if closed %}
+  <p class="notice">{{ t.closed }}</p>
+  <ul class="answers">
+  {% for p in people %}
+    <li>{{ p.name or t.plus_one.format(n=p.key[1:]) }}:
+      {% if p.attending %}{{ t.answer_coming }}{% elif p.attending is false %}{{ t.answer_not_coming }}{% else %}–{% endif %}</li>
+  {% endfor %}
+  </ul>
+{% else %}
+<p>{{ t.intro }}</p>
+<form method="post" action="/r/{{ token }}">
+  <input type="hidden" name="form_key" value="{{ form_key }}">
+  <input type="hidden" name="lang" value="{{ lang }}">
+  {% for p in people %}
+  <fieldset class="person">
+    <legend>{{ p.name or t.plus_one.format(n=p.key[1:]) }}</legend>
+    {% if not p.name %}<p class="hint">{{ t.plus_one_hint }}</p>{% endif %}
+    <div class="choice">
+      <label><input type="radio" name="{{ p.key }}_coming" value="yes" {% if p.attending %}checked{% endif %}> {{ t.coming }}</label>
+      <label><input type="radio" name="{{ p.key }}_coming" value="no" {% if p.attending is false %}checked{% endif %}> {{ t.not_coming }}</label>
+    </div>
+    {% if meals %}
+    <label class="field">{{ t.meal }}
+      <select name="{{ p.key }}_meal">
+        <option value="">{{ t.choose_meal }}</option>
+        {% for id, label in meals %}<option value="{{ id }}" {% if p.meal == id %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+    </label>
+    {% endif %}
+    <label class="field">{{ t.diet }}
+      <input type="text" name="{{ p.key }}_diet" maxlength="{{ max_note }}" value="{{ p.dietary_note or '' }}">
+    </label>
+  </fieldset>
+  {% endfor %}
+  <label class="field">{{ t.message }}
+    <textarea name="message" rows="3" maxlength="{{ max_message }}">{{ message or '' }}</textarea>
+  </label>
+  <button type="submit">{{ t.save }}</button>
+  <p class="hint">{{ t.change_hint.format(deadline=deadline) }}</p>
+</form>
+{% endif %}
+{% endblock %}
