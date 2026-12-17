@@ -1,0 +1,19 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests", "docker:pinDigests"],
+  "timezone": "Asia/Jerusalem",
+  "pip_requirements": { "managerFilePatterns": ["/(^|/)requirements(-dev)?\\.txt$/"] },
+  "packageRules": [
+    {
+      "description": "Patch and digest updates merge themselves once CI passes; minors and majors wait for a person.",
+      "matchUpdateTypes": ["patch", "digest", "pin", "pinDigest"],
+      "automerge": true
+    },
+    {
+      "description": "Stay on Python 3.13 until the app is tested on a newer minor.",
+      "matchPackageNames": ["python"],
+      "matchUpdateTypes": ["minor", "major"],
+      "enabled": false
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+[project]
+name = "wedding-rsvp"
+version = "0.1.0"
+description = "Household RSVP site: personal links, meal choices, Hebrew/Russian/English, CSV export"
+requires-python = ">=3.13"
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM"]
+# S101: pytest asserts. S608: SQL is built only from fixed fragments, never from input.
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S105", "S106"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

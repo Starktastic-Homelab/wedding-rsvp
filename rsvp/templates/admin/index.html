@@ -1,0 +1,42 @@
+{% extends "admin/base.html" %}
+{% block body %}
+<h2>Answers</h2>
+<p>{{ totals.answered }} of {{ totals.households }} households answered.
+  Coming: <strong>{{ totals.coming }}</strong> (plus-ones included) · Can't come: {{ totals.declined }} ·
+  Named guests without an answer: {{ totals.pending }} · Closes {{ deadline.strftime("%d.%m.%Y %H:%M %z") }}</p>
+{% if meals %}
+<p>Meals: {% for m in meals %}{{ meal_labels.get(m.meal, m.meal or "none chosen") }} {{ m.n }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+{% endif %}
+<p><a href="/export/guests.csv">Export guests (CSV for the planner)</a> · <a href="/export/plus-ones.csv">Export plus-ones</a></p>
+
+<table>
+<thead><tr><th>Household</th><th>Lang</th><th>Guests</th><th>Coming</th><th>Can't</th><th>Plus-ones</th><th>Answered</th><th>Message</th><th></th></tr></thead>
+<tbody>
+{% for h in households %}
+<tr>
+  <td>{{ h.display_name }}</td><td>{{ h.language }}</td><td>{{ h.guests }}</td><td>{{ h.coming }}</td><td>{{ h.declined }}</td>
+  <td>{{ h.plus_coming }}/{{ h.plus_slots }}</td>
+  <td>{{ h.answered_at.strftime("%d.%m %H:%M") if h.answered_at else "–" }}</td>
+  <td>{{ h.message or "" }}</td>
+  <td><form method="post" action="/households/{{ h.id }}/reissue"><button type="submit">New link</button></form></td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+
+<h2>Import guests</h2>
+<p>CSV columns: <code>household,sheet_row,name,language,plus_ones</code>. Rows with the same household form one
+  household; <code>sheet_row</code> is the planner's No. New households come back as a CSV of their links, once.
+  Existing households keep their links.</p>
+<form method="post" action="/import" enctype="multipart/form-data">
+  <input type="file" name="file" accept=".csv,text/csv" required>
+  <button type="submit">Import</button>
+</form>
+
+<h2>After the wedding</h2>
+<form method="post" action="/purge-health">
+  <label class="field">Type <code>purge</code> to blank every dietary note
+    <input type="text" name="confirm" autocomplete="off"></label>
+  <button type="submit">Delete dietary notes</button>
+</form>
+{% endblock %}

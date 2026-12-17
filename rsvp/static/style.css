@@ -1,0 +1,25 @@
+:root { color-scheme: light; --ink: #2b2a28; --muted: #6d6a64; --accent: #8a6d3b; --line: #e4ded3; --bg: #fbf8f3; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+main { max-width: 34rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+h1 { font-family: Georgia, "Times New Roman", serif; font-weight: normal; font-size: 2rem; margin: 0.5rem 0 0; text-align: center; }
+.when { text-align: center; color: var(--muted); margin-top: 0.25rem; }
+.langs { display: flex; gap: 1rem; justify-content: center; font-size: 0.95rem; }
+.langs a { color: var(--accent); }
+fieldset.person { border: 1px solid var(--line); border-radius: 0.75rem; background: #fff; margin: 0 0 1rem; padding: 0.75rem 1rem 1rem; }
+legend { font-weight: 600; padding: 0 0.25rem; }
+.choice { display: flex; gap: 1.5rem; flex-wrap: wrap; margin: 0.25rem 0 0.75rem; }
+.choice label { display: flex; gap: 0.4rem; align-items: center; min-height: 2.75rem; }
+input[type=radio] { width: 1.3rem; height: 1.3rem; accent-color: var(--accent); }
+.field { display: block; margin: 0.5rem 0; color: var(--muted); font-size: 0.95rem; }
+.field select, .field input, .field textarea { display: block; width: 100%; margin-top: 0.25rem; font: inherit; color: var(--ink);
+  padding: 0.6rem; border: 1px solid var(--line); border-radius: 0.5rem; background: #fff; }
+button { width: 100%; font: inherit; font-weight: 600; padding: 0.85rem; border: 0; border-radius: 0.75rem; background: var(--accent); color: #fff; margin-top: 0.5rem; }
+.hint { color: var(--muted); font-size: 0.9rem; }
+.notice { padding: 0.75rem 1rem; border-radius: 0.75rem; background: #fff; border: 1px solid var(--line); }
+.notice.ok { border-color: #7aa874; }
+.notice.error { border-color: #c0604d; }
+.notfound { text-align: center; padding-top: 5rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+th, td { border-bottom: 1px solid var(--line); padding: 0.35rem 0.5rem; text-align: start; }
+main.admin { max-width: 64rem; }
